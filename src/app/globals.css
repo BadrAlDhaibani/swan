@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-cream: #f6f0e8;
+  --color-sand: #e6dacb;
+  --color-taupe: #b9a893;
+  --color-gold: #b08d57;
+  --color-gold-light: #d4bc8e;
+  --color-cognac: #a35f33;
+  --color-espresso: #3a2d24;
+  --color-charcoal: #45413d;
+
+  /* Muted body text on cream/sand. espresso at ~78%, passes WCAG AA (>= 4.5:1). */
+  --color-espresso-soft: #5e5047;
+  /* Deep gold for small accent text (labels, links). Gold itself is too light
+     for small text; bronze passes AA on cream (5.8:1) and sand (4.8:1). */
+  --color-bronze: #745830;
+  /* Darker cognac for button hovers behind cream text (5.8:1). */
+  --color-cognac-deep: #8a4e29;
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--color-espresso);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-light);
+    color: var(--color-espresso);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cognac);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small, widely tracked uppercase label (matches "SALON & SKIN"). */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  /* Thin champagne rule with a fade at both ends. */
+  .gold-rule {
+    height: 1px;
+    border: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-gold) 20%,
+      var(--color-gold) 80%,
+      transparent
+    );
+  }
+
+  /* Dotted leader between a service name and its price. */
+  .price-leader {
+    flex: 1 1 auto;
+    min-width: 1.5rem;
+    margin: 0 0.75rem;
+    border-bottom: 1px dotted var(--color-taupe);
+    transform: translateY(-0.3em);
+  }
+}
+
+/* Scroll reveal. Only applies once JS has marked <html class="js">, so content
+   is always visible without JavaScript. Disabled for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.9s var(--ease-soft),
+      transform 0.9s var(--ease-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
