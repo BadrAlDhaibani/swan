@@ -1,18 +1,30 @@
 import { telHref, smsHref } from "@/lib/contact";
-import { PhoneIcon, MessageIcon } from "./Icons";
+import { bookingHref } from "@/lib/booking";
+import { BookingLink } from "./BookingLink";
+import { CalendarIcon, PhoneIcon, MessageIcon } from "./Icons";
 
 type Props = {
-  /** `light` for cream/sand backgrounds, `dark` for charcoal. */
+  /** `light` for cream/sand backgrounds, `dark` for espresso. */
   tone?: "light" | "dark";
   align?: "start" | "center";
+  /** Also show "Text Us" next to "Call" when online booking is set up. */
+  showText?: boolean;
   className?: string;
 };
 
 const btn =
   "inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 py-3 md:px-5 lg:px-7 text-sm font-medium uppercase tracking-[0.18em] transition-colors duration-300";
 
-/** Primary "Call to Book" + secondary "Text Us". Numbers come from site config. */
-export function BookingButtons({ tone = "light", align = "start", className = "" }: Props) {
+/**
+ * Primary "Book an Appointment" (Square) + secondary "Call". Until online
+ * booking is set up in content/site.json, shows "Call to Book" + "Text Us".
+ */
+export function BookingButtons({
+  tone = "light",
+  align = "start",
+  showText = false,
+  className = "",
+}: Props) {
   const primary =
     tone === "light"
       ? "bg-espresso text-cream hover:bg-cognac-deep"
@@ -21,6 +33,15 @@ export function BookingButtons({ tone = "light", align = "start", className = ""
     tone === "light"
       ? "border border-gold text-espresso hover:bg-gold-light/40"
       : "border border-gold-light/70 text-cream hover:bg-cream/10";
+  const primaryIcon = tone === "light" ? "text-gold-light" : "";
+  const secondaryIcon = tone === "light" ? "text-gold" : "text-gold-light";
+
+  const textUs = (
+    <a href={smsHref} className={`${btn} ${secondary}`}>
+      <MessageIcon className={secondaryIcon} />
+      Text Us
+    </a>
+  );
 
   return (
     <div
@@ -28,14 +49,27 @@ export function BookingButtons({ tone = "light", align = "start", className = ""
         align === "center" ? "sm:justify-center" : ""
       } ${className}`}
     >
-      <a href={telHref} className={`${btn} ${primary}`}>
-        <PhoneIcon className={tone === "light" ? "text-gold-light" : ""} />
-        Call to Book
-      </a>
-      <a href={smsHref} className={`${btn} ${secondary}`}>
-        <MessageIcon className={tone === "light" ? "text-gold" : "text-gold-light"} />
-        Text Us
-      </a>
+      {bookingHref ? (
+        <>
+          <BookingLink href={bookingHref} className={`${btn} ${primary}`}>
+            <CalendarIcon className={primaryIcon} />
+            Book an Appointment
+          </BookingLink>
+          <a href={telHref} className={`${btn} ${secondary}`}>
+            <PhoneIcon className={secondaryIcon} />
+            Call Us
+          </a>
+          {showText && textUs}
+        </>
+      ) : (
+        <>
+          <a href={telHref} className={`${btn} ${primary}`}>
+            <PhoneIcon className={primaryIcon} />
+            Call to Book
+          </a>
+          {textUs}
+        </>
+      )}
     </div>
   );
 }

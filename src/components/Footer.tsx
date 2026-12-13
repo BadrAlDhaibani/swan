@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { site } from "@/config/site";
+import { bookingHref } from "@/lib/booking";
+import { BookingLink } from "./BookingLink";
 import { Logo } from "./Logo";
 import { AddressBlock } from "./AddressBlock";
 import { HoursList } from "./HoursList";
@@ -11,9 +13,9 @@ export function Footer() {
 
   return (
     // Extra bottom padding on phones so the sticky Call / Text bar never covers content.
-    <footer className="bg-charcoal pb-24 text-cream md:pb-0">
+    <footer className="border-t border-gold-light/15 bg-espresso pb-24 text-cream md:pb-0">
       <div className="mx-auto max-w-6xl px-5 pt-16 pb-10 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.1fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" aria-label="Swan Salon & Skin, home" className="inline-block rounded-sm text-gold-light">
               <Logo tone="mono" size={2.25} />
@@ -45,6 +47,13 @@ export function Footer() {
           <div>
             <h2 className="eyebrow text-gold-light">Book</h2>
             <ul className="mt-4 space-y-3 text-cream/90">
+              {bookingHref && (
+                <li>
+                  <BookingLink href={bookingHref} className="underline-offset-4 hover:underline">
+                    Book online
+                  </BookingLink>
+                </li>
+              )}
               <li>
                 <PhoneLine dark />
               </li>
@@ -69,6 +78,13 @@ export function Footer() {
                   Services &amp; Prices
                 </Link>
               </li>
+              {bookingHref && (
+                <li>
+                  <BookingLink href={bookingHref} className="hover:text-cream">
+                    Book
+                  </BookingLink>
+                </li>
+              )}
               <li>
                 <Link href="/contact/" className="hover:text-cream">
                   Contact

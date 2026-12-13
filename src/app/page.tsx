@@ -4,12 +4,14 @@ import { site } from "@/config/site";
 import { services } from "@/data/services";
 import { photos } from "@/data/photos";
 import { startingPrice } from "@/lib/services";
+import { howToBook } from "@/lib/booking";
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/Container";
-import { Logo } from "@/components/Logo";
+import { LogoMark } from "@/components/Logo";
 import { BookingButtons } from "@/components/BookingButtons";
 import { SalonPhoto } from "@/components/SalonPhoto";
 import { SectionHeading } from "@/components/SectionHeading";
+import { TeamSection } from "@/components/TeamSection";
 import { AddressBlock } from "@/components/AddressBlock";
 import { HoursList } from "@/components/HoursList";
 import { PhoneLine } from "@/components/PhoneLine";
@@ -19,38 +21,31 @@ import { ArrowIcon, ClockIcon, PhoneIcon, PinIcon } from "@/components/Icons";
 export const metadata = pageMetadata({
   title: `${site.name} | Hair Salon, Colour & Styling`,
   description:
-    "A calm, welcoming hair salon for haircuts, styling, Redken colour, highlights, balayage and treatments. Free hair consultations. Call or text to book.",
+    `A calm, welcoming hair salon for haircuts, styling, Redken colour, highlights, balayage and treatments. Free hair consultations. ${howToBook}`,
   path: "/",
   absoluteTitle: true,
 });
-
-const taglineParts = site.tagline.split("•").map((s) => s.trim());
 
 export default function HomePage() {
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="relative overflow-hidden">
-        <Container className="grid items-center gap-12 pt-8 pb-16 md:grid-cols-2 md:gap-10 md:pt-12 md:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+      <section className="hero-light relative isolate overflow-hidden">
+        <Container className="grid items-center gap-12 pt-10 pb-16 md:min-h-[calc(100svh-5rem)] md:grid-cols-2 md:gap-10 md:py-16 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
           <div className="text-center md:text-left">
             <h1>
-              <Logo className="text-[2.9rem] sm:text-[4rem] lg:hidden!" />
-              <Logo layout="inline" className="hidden! text-[4.5rem] lg:inline-flex! xl:text-[5rem]" />
+              <span className="eyebrow block text-bronze">{site.name}</span>
+              <span className="sr-only">: </span>
+              <span className="mt-6 block text-5xl leading-[1.02] sm:text-6xl md:text-[3.5rem] lg:text-7xl">
+                <span className="block">Look good,</span> <span className="block">feel <em>beautiful</em>,</span>{" "}
+                <span className="block">be you.</span>
+              </span>
             </h1>
-
-            <p className="eyebrow mt-8 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[0.68rem] tracking-[0.2em] text-bronze sm:text-xs sm:tracking-[0.28em] md:justify-start md:text-[0.68rem] md:tracking-[0.2em] lg:text-xs lg:tracking-[0.28em]">
-              {taglineParts.map((part, i) => (
-                <span key={part} className="inline-flex items-center gap-2.5 whitespace-nowrap">
-                  {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold" />}
-                  {part}
-                </span>
-              ))}
-            </p>
 
             <div className="gold-rule mx-auto mt-8 w-28 md:mx-0" aria-hidden="true" />
 
             {/* DRAFT COPY: for the owner to review. */}
-            <p className="mx-auto mt-8 max-w-md font-display text-2xl leading-snug text-espresso italic sm:text-[1.75rem] md:mx-0">
+            <p className="mx-auto mt-8 max-w-md font-display text-2xl leading-snug text-espresso-soft italic sm:text-[1.75rem] md:mx-0">
               A calm, welcoming salon for cuts, colour and care, made around you.
             </p>
 
@@ -67,7 +62,8 @@ export default function HomePage() {
               shape="arch"
               aspect="3 / 4"
               priority
-              sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 90vw"
+              className="arch-reveal"
+              sizes="(min-width: 1152px) 560px, (min-width: 768px) 46vw, 90vw"
             />
           </div>
         </Container>
@@ -78,7 +74,14 @@ export default function HomePage() {
       <section className="bg-sand/60 py-20 sm:py-28">
         <Container narrow className="text-center">
           <div data-reveal>
-            <SectionHeading eyebrow="Welcome" title="A quiet moment, made for you" />
+            <SectionHeading
+              eyebrow="Welcome"
+              title={
+                <>
+                  A quiet moment, made for <em>you</em>
+                </>
+              }
+            />
             {/* DRAFT COPY: for the owner to review. Keep it modest and true. */}
             <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-espresso-soft sm:text-xl">
               Every visit starts with a conversation about you: your hair, your routine and the look you
@@ -93,11 +96,15 @@ export default function HomePage() {
       <section className="py-20 sm:py-28" aria-labelledby="services-heading">
         <Container>
           <div data-reveal>
-            <p className="eyebrow text-center text-bronze">Services</p>
-            <h2 id="services-heading" className="mt-3 text-center font-display text-4xl sm:text-5xl">
-              Cuts, colour &amp; care
-            </h2>
-            <div className="gold-rule mx-auto mt-6 w-24" aria-hidden="true" />
+            <SectionHeading
+              id="services-heading"
+              eyebrow="Services"
+              title={
+                <>
+                  Cuts, colour <em>&amp;</em> care
+                </>
+              }
+            />
           </div>
 
           <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -107,9 +114,12 @@ export default function HomePage() {
                 <li key={cat.id} data-reveal style={{ "--reveal-delay": `${(i % 3) * 90}ms` } as CSSProperties}>
                   <Link
                     href={`/services/#${cat.id}`}
-                    className="group flex h-full flex-col rounded-sm border border-taupe/50 bg-cream p-8 transition-all duration-500 hover:-translate-y-1 hover:border-gold hover:shadow-[0_12px_30px_-12px_rgba(58,45,36,0.18)]"
+                    className="group flex h-full flex-col rounded-sm border border-transparent border-t-taupe/60 p-8 transition-all duration-500 hover:-translate-y-1 hover:border-gold hover:bg-cream hover:shadow-[0_12px_30px_-12px_rgba(58,45,36,0.18)]"
                   >
-                    <h3 className="font-display text-[1.7rem] leading-tight">{cat.title}</h3>
+                    <span className="font-display text-xl text-gold italic" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-3 font-display text-[1.7rem] leading-tight">{cat.title}</h3>
                     {cat.note && <p className="eyebrow mt-2 text-bronze">{cat.note}</p>}
                     <p className="mt-4 flex-1 leading-relaxed text-espresso-soft">{cat.summary}</p>
                     <div className="mt-8 flex items-end justify-between border-t border-taupe/40 pt-5">
@@ -144,38 +154,46 @@ export default function HomePage() {
 
       {/* ---------- The Space ---------- */}
       <section className="bg-sand/60 py-20 sm:py-28" aria-labelledby="space-heading">
-        <Container>
-          <div data-reveal className="text-center">
-            <p className="eyebrow text-bronze">The Space</p>
-            <h2 id="space-heading" className="mt-3 font-display text-4xl sm:text-5xl">
-              Soft light, warm leather
-            </h2>
-            <div className="gold-rule mx-auto mt-6 w-24" aria-hidden="true" />
+        <Container className="grid items-center gap-14 md:grid-cols-12 md:gap-10 lg:gap-16">
+          <div data-reveal className="md:col-span-5">
+            <SectionHeading
+              id="space-heading"
+              align="responsive"
+              eyebrow="The Space"
+              title={
+                <>
+                  Soft light, <em>warm</em> leather
+                </>
+              }
+            />
+            {/* DRAFT COPY: for the owner to review. */}
+            <p className="mx-auto mt-8 max-w-md text-center text-lg leading-relaxed text-espresso-soft md:mx-0 md:text-left">
+              Arched mirrors, cognac leather chairs and plenty of natural light. A bright, unhurried space to
+              sit back and enjoy your time with us.
+            </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-12 md:items-end">
-            <figure data-reveal className="col-span-2 md:order-2 md:col-span-5">
-              <SalonPhoto
-                photo={photos.stylingStations}
-                shape="arch"
-                aspect="3 / 4"
-                sizes="(min-width: 1152px) 440px, (min-width: 768px) 40vw, 90vw"
-              />
-              <figcaption className="eyebrow mt-4 text-center text-espresso-soft">Styling stations</figcaption>
-            </figure>
-            <figure data-reveal className="md:order-1 md:col-span-4 md:mb-16">
+          <div className="grid grid-cols-12 items-end gap-4 sm:gap-6 md:col-span-7">
+            <figure data-reveal className="group col-span-7">
               <SalonPhoto
                 photo={photos.shampooStations}
+                shape="arch"
                 aspect="3 / 4"
-                sizes="(min-width: 1152px) 350px, (min-width: 768px) 32vw, 45vw"
+                className="photo-zoom"
+                sizes="(min-width: 1152px) 380px, (min-width: 768px) 33vw, 55vw"
               />
               <figcaption className="eyebrow mt-4 text-center text-espresso-soft">Shampoo stations</figcaption>
             </figure>
-            <figure data-reveal className="md:order-3 md:col-span-3 md:mb-28">
+            <figure
+              data-reveal
+              className="group col-span-5 mb-10 sm:mb-16"
+              style={{ "--reveal-delay": "120ms" } as CSSProperties}
+            >
               <SalonPhoto
                 photo={photos.reception}
                 aspect="3 / 4"
-                sizes="(min-width: 1152px) 260px, (min-width: 768px) 24vw, 45vw"
+                className="photo-zoom"
+                sizes="(min-width: 1152px) 270px, (min-width: 768px) 24vw, 40vw"
               />
               <figcaption className="eyebrow mt-4 text-center text-espresso-soft">Reception</figcaption>
             </figure>
@@ -183,40 +201,50 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* ---------- Team (hidden until stylists are added) ---------- */}
+      <TeamSection />
+
       {/* ---------- Free consultation ---------- */}
-      <section className="py-20 sm:py-28" aria-labelledby="consult-heading">
-        <Container narrow>
-          <div
-            data-reveal
-            className="relative rounded-sm border border-gold/50 bg-cream px-6 py-14 text-center sm:px-14"
-          >
-            <div className="absolute inset-2 rounded-sm border border-gold/25" aria-hidden="true" />
-            <div className="relative">
-              <p className="eyebrow text-bronze">Complimentary</p>
-              <h2 id="consult-heading" className="mt-3 font-display text-4xl sm:text-5xl">
-                Free Hair Consultation
-              </h2>
-              <div className="gold-rule mx-auto mt-6 w-24" aria-hidden="true" />
-              {/* DRAFT COPY: for the owner to review. */}
-              <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-espresso-soft">
-                Not sure where to start? Sit down with us to talk through your hair, your goals and the
-                services that suit you. No cost and no pressure.
-              </p>
-              <BookingButtons className="mt-9" align="center" />
-            </div>
+      <section className="relative isolate overflow-hidden bg-espresso py-20 sm:py-28" aria-labelledby="consult-heading">
+        <LogoMark
+          tone="mono"
+          className="pointer-events-none absolute -right-20 -bottom-28 -z-10 h-[26rem] w-auto text-gold-light opacity-[0.07] sm:h-[34rem]"
+        />
+        <Container narrow className="text-center">
+          <div data-reveal>
+            <SectionHeading
+              id="consult-heading"
+              tone="dark"
+              eyebrow="Complimentary"
+              title={
+                <>
+                  Free hair <em>consultation</em>
+                </>
+              }
+            />
+            {/* DRAFT COPY: for the owner to review. */}
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream/80">
+              Not sure where to start? Sit down with us to talk through your hair, your goals and the services
+              that suit you. No cost and no pressure.
+            </p>
+            <BookingButtons tone="dark" className="mt-9" align="center" />
           </div>
         </Container>
       </section>
 
       {/* ---------- Visit ---------- */}
-      <section className="border-t border-taupe/40 bg-sand/60 py-20 sm:py-28" aria-labelledby="visit-heading">
+      <section className="bg-sand/60 py-20 sm:py-28" aria-labelledby="visit-heading">
         <Container>
-          <div data-reveal className="text-center">
-            <p className="eyebrow text-bronze">Visit</p>
-            <h2 id="visit-heading" className="mt-3 font-display text-4xl sm:text-5xl">
-              Come see us
-            </h2>
-            <div className="gold-rule mx-auto mt-6 w-24" aria-hidden="true" />
+          <div data-reveal>
+            <SectionHeading
+              id="visit-heading"
+              eyebrow="Visit"
+              title={
+                <>
+                  Come <em>see</em> us
+                </>
+              }
+            />
           </div>
 
           <div className={`mt-14 grid gap-10 ${hasMap() ? "lg:grid-cols-2" : ""}`}>

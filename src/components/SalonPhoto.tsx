@@ -8,7 +8,7 @@ type Props = {
   sizes: string;
   /** Load eagerly with high priority (above-the-fold hero only). */
   priority?: boolean;
-  /** Override the box ratio, e.g. "3 / 4". Defaults to the photo's own ratio. */
+  /** Box ratio, e.g. "3 / 4". */
   aspect?: string;
   /** "arch" echoes the salon's arched mirrors; "rect" is a plain frame. */
   shape?: "arch" | "rect";
@@ -24,17 +24,16 @@ export function SalonPhoto({
   photo,
   sizes,
   priority = false,
-  aspect,
+  aspect = "3 / 4",
   shape = "rect",
   className = "",
 }: Props) {
-  const ratio = aspect ?? `${photo.width} / ${photo.height}`;
   const radius = shape === "arch" ? "rounded-t-[999px] rounded-b-sm" : "rounded-sm";
 
   return (
     <div
       className={`relative overflow-hidden ${radius} bg-sand ${className}`}
-      style={{ aspectRatio: ratio }}
+      style={{ aspectRatio: aspect }}
     >
       {photo.src ? (
         <Image

@@ -1,0 +1,17 @@
+{
+  "stylingStations": {
+    "src": "/assets/photos/styling-stations.jpg",
+    "alt": "A row of cognac leather styling chairs on round black mats, facing tall arched mirrors with warm backlighting and vases of white hydrangeas",
+    "position": "60% 50%"
+  },
+  "shampooStations": {
+    "src": "/assets/photos/shampoo-stations.jpg",
+    "alt": "Two cognac leather shampoo chairs with white basins beneath bright windows, beside a softly lit shelf of hair products",
+    "position": "35% 50%"
+  },
+  "reception": {
+    "src": "/assets/photos/reception.jpg",
+    "alt": "A fluted walnut reception desk beside a white French door, with a potted tree on a dark tile floor",
+    "position": "60% 50%"
+  }
+}

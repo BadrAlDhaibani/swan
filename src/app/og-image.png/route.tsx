@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@/config/site";
 import { markSvg } from "@/components/logo-paths";
 
-// Social sharing image (1200x630). Generated once at build time and written to out/og-image.png.
+// Social sharing image (1200x630). Generated once at build time and served as /og-image.png.
 export const dynamic = "force-static";
 
 export function GET() {

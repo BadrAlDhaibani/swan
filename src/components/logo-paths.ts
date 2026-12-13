@@ -2,7 +2,7 @@
  * Swan mark path data (viewBox 0 0 104 160): a swan whose neck and body form
  * the letter S, head bowed at the top right with an eye cut-out, and three wing
  * feathers sweeping from the upper left down into the lower curve. Traced from
- * public/assets/reference/logo-mockup.jpg.
+ * reference/logo-mockup.jpg.
  * Shared by the Logo component, the favicon and the generated icons.
  */
 export const MARK_VIEWBOX = "0 0 104 160";

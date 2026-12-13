@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { markSvg } from "@/components/logo-paths";
 
-// Generated once at build time and written to out/icon-48.png.
+// Generated once at build time and served as /icon-48.png.
 export const dynamic = "force-static";
 
 export function GET() {

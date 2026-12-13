@@ -9,7 +9,6 @@
   --color-gold-light: #d4bc8e;
   --color-cognac: #a35f33;
   --color-espresso: #3a2d24;
-  --color-charcoal: #45413d;
 
   /* Muted body text on cream/sand. espresso at ~78%, passes WCAG AA (>= 4.5:1). */
   --color-espresso-soft: #5e5047;
@@ -38,7 +37,9 @@
   body {
     font-family: var(--font-sans);
     font-weight: 400;
+    /* Faint paper grain, like the textured card on the logo mockup. */
     background-color: var(--color-cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .18 0 0 0 0 .14 .07 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color: var(--color-espresso);
     text-rendering: optimizeLegibility;
   }
@@ -52,6 +53,13 @@
     line-height: 1.1;
     color: var(--color-espresso);
     text-wrap: balance;
+  }
+
+  /* One italic word as an accent in a heading. */
+  h1 em,
+  h2 em {
+    font-style: italic;
+    color: var(--color-bronze);
   }
 
   p {
@@ -107,6 +115,14 @@
     );
   }
 
+  /* Soft window light falling across the hero, echoing the logo mockup. */
+  .hero-light {
+    background:
+      radial-gradient(ellipse 55% 60% at 88% 8%, rgb(255 251 245 / 0.85), transparent 70%),
+      linear-gradient(118deg, transparent 38%, rgb(185 168 147 / 0.1) 52%, transparent 64%),
+      linear-gradient(118deg, transparent 58%, rgb(185 168 147 / 0.08) 68%, transparent 78%);
+  }
+
   /* Dotted leader between a service name and its price. */
   .price-leader {
     flex: 1 1 auto;
@@ -132,5 +148,40 @@
   .js [data-reveal].is-visible {
     opacity: 1;
     transform: none;
+  }
+
+  /* Hero photo rises into its arch once on load. */
+  .arch-reveal {
+    animation: arch-reveal 1.3s var(--ease-soft) both;
+  }
+  .arch-reveal img {
+    animation: arch-settle 2.4s var(--ease-soft) both;
+  }
+
+  @keyframes arch-reveal {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes arch-settle {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+
+/* Slow zoom on photos when their figure (`.group`) is hovered. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo-zoom img {
+    transition: transform 1.2s var(--ease-soft);
+  }
+  .group:hover .photo-zoom img {
+    transform: scale(1.03);
   }
 }

@@ -4,14 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { telHref, smsHref } from "@/lib/contact";
+import { bookingHref } from "@/lib/booking";
+import { BookingLink } from "./BookingLink";
 import { Logo } from "./Logo";
-import { CloseIcon, MenuIcon, MessageIcon, PhoneIcon } from "./Icons";
+import { CalendarIcon, CloseIcon, MenuIcon, MessageIcon, PhoneIcon } from "./Icons";
 
 const nav = [
   { href: "/", label: "Home" },
   { href: "/services/", label: "Services & Prices" },
   { href: "/contact/", label: "Contact" },
 ];
+
+const pill =
+  "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-espresso px-4 text-xs font-medium tracking-[0.18em] text-cream uppercase transition-colors hover:bg-cognac-deep sm:px-5";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -62,11 +67,11 @@ export function Header() {
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" className="shrink-0 rounded-sm py-2" aria-label="Swan Salon & Skin, home">
-          <Logo size={1.75} />
+          <Logo size={2} />
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-6 lg:gap-8">
             {nav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -74,7 +79,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`eyebrow border-b py-1 transition-colors ${
+                    className={`eyebrow border-b py-1 whitespace-nowrap transition-colors ${
                       active
                         ? "border-gold text-espresso"
                         : "border-transparent text-espresso-soft hover:border-gold-light hover:text-espresso"
@@ -89,15 +94,23 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={telHref}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-espresso px-4 text-xs font-medium tracking-[0.18em] text-cream uppercase transition-colors hover:bg-cognac-deep sm:px-5"
-          >
-            <PhoneIcon className="h-4 w-4 text-gold-light" />
-            <span>
-              Call<span className="hidden sm:inline"> to Book</span>
-            </span>
-          </a>
+          {bookingHref ? (
+            <BookingLink href={bookingHref} className={pill}>
+              <CalendarIcon className="h-4 w-4 text-gold-light" />
+              <span>
+                {/* Shortened on tablets, where the nav links share the row. */}
+                Book<span className="hidden sm:inline md:hidden lg:inline"> an Appointment</span>
+                <span className="hidden md:inline lg:hidden"> Now</span>
+              </span>
+            </BookingLink>
+          ) : (
+            <a href={telHref} className={pill}>
+              <PhoneIcon className="h-4 w-4 text-gold-light" />
+              <span>
+                Call<span className="hidden sm:inline"> to Book</span>
+              </span>
+            </a>
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -132,12 +145,26 @@ export function Header() {
               );
             })}
           </ul>
+          {bookingHref && (
+            <div className="mx-auto max-w-6xl px-5 pb-3">
+              <BookingLink
+                href={bookingHref}
+                onClick={() => setOpen(false)}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-espresso text-sm font-medium tracking-[0.18em] text-cream uppercase"
+              >
+                <CalendarIcon className="h-4 w-4 text-gold-light" />
+                Book an Appointment
+              </BookingLink>
+            </div>
+          )}
           <div className="mx-auto flex max-w-6xl gap-3 px-5 pb-6">
             <a
               href={telHref}
-              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-espresso text-sm font-medium tracking-[0.18em] text-cream uppercase"
+              className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full text-sm font-medium tracking-[0.18em] uppercase ${
+                bookingHref ? "border border-gold text-espresso" : "bg-espresso text-cream"
+              }`}
             >
-              <PhoneIcon className="h-4 w-4 text-gold-light" />
+              <PhoneIcon className={`h-4 w-4 ${bookingHref ? "text-gold" : "text-gold-light"}`} />
               Call
             </a>
             <a

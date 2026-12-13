@@ -1,5 +1,6 @@
 import { site } from "@/config/site";
 import { isSet } from "./placeholder";
+import { bookingHref, howToBook } from "./booking";
 
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -42,6 +43,7 @@ export function hairSalonJsonLd() {
 
   const sameAs = Object.values(site.socials).filter(isSet);
   const hours = openingHours();
+  const bookingUrl = bookingHref && new URL(bookingHref, site.domain).href;
 
   return {
     "@context": "https://schema.org",
@@ -53,11 +55,18 @@ export function hairSalonJsonLd() {
     logo: `${site.domain}/apple-icon.png`,
     image: `${site.domain}/og-image.png`,
     description:
-      "Hair salon offering haircuts and styling, Redken permanent colour, highlights, balayage and hair treatments. Call or text to book.",
+      `Hair salon offering haircuts and styling, Redken permanent colour, highlights, balayage and hair treatments. ${howToBook}`,
     ...(isSet(site.phoneHref) && { telephone: site.phoneHref }),
     ...(isSet(site.email) && { email: site.email }),
     ...(Object.keys(address).length > 2 && { address }),
     ...(hours.length > 0 && { openingHoursSpecification: hours }),
     ...(sameAs.length > 0 && { sameAs }),
+    ...(bookingUrl && {
+      potentialAction: {
+        "@type": "ReserveAction",
+        target: { "@type": "EntryPoint", urlTemplate: bookingUrl },
+        result: { "@type": "Reservation", name: "Salon appointment" },
+      },
+    }),
   };
 }

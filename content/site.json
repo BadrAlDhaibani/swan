@@ -1,0 +1,33 @@
+{
+  "name": "Swan Salon & Skin",
+  "tagline": "Look Good • Feel Beautiful • Be You",
+  "domain": "https://swansalon.ca",
+  "phone": "TODO_PHONE",
+  "phoneHref": "TODO_PHONE_E164",
+  "email": "TODO_EMAIL",
+  "address": {
+    "street": "TODO_STREET",
+    "city": "TODO_CITY",
+    "province": "TODO_PROVINCE",
+    "postalCode": "TODO_POSTAL"
+  },
+  "mapEmbedUrl": "",
+  "hours": [
+    { "days": "Monday", "time": "TODO" },
+    { "days": "Tuesday", "time": "TODO" },
+    { "days": "Wednesday", "time": "TODO" },
+    { "days": "Thursday", "time": "TODO" },
+    { "days": "Friday", "time": "TODO" },
+    { "days": "Saturday", "time": "TODO" },
+    { "days": "Sunday", "time": "TODO" }
+  ],
+  "socials": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "booking": {
+    "url": "TODO_SQUARE_BOOKING_URL",
+    "embedCode": ""
+  }
+}

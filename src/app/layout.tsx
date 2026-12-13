@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import { site } from "@/config/site";
 import { hairSalonJsonLd } from "@/lib/structured-data";
+import { howToBook } from "@/lib/booking";
 import { pageMetadata } from "@/lib/metadata";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -25,7 +26,7 @@ const jost = Jost({
 });
 
 const description =
-  "Swan Salon & Skin is a calm, welcoming hair salon for haircuts, styling, Redken colour, highlights, balayage and treatments. Call or text to book.";
+  `Swan Salon & Skin is a calm, welcoming hair salon for haircuts, styling, Redken colour, highlights, balayage and treatments. ${howToBook}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),

@@ -1,5 +1,6 @@
 import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
+import { bookingHref, howToBook } from "@/lib/booking";
 import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
 import { BookingButtons } from "@/components/BookingButtons";
@@ -12,7 +13,7 @@ import { ClockIcon, MailIcon, PhoneIcon, PinIcon } from "@/components/Icons";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Call or text Swan Salon & Skin to book. Find our address, opening hours and directions.",
+  description: `${howToBook} Find the address, opening hours and directions for ${site.name}.`,
   path: "/contact/",
 });
 
@@ -23,11 +24,21 @@ export default function ContactPage() {
     <>
       <section className="pt-14 pb-14 sm:pt-20">
         <Container narrow className="text-center">
-          <SectionHeading as="h1" eyebrow="Get in Touch" title="Contact & Visit" />
+          <SectionHeading
+            as="h1"
+            eyebrow="Get in Touch"
+            title={
+              <>
+                Contact &amp; <em>Visit</em>
+              </>
+            }
+          />
           <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-espresso-soft">
-            The easiest way to book is to call or text us. We&apos;ll find a time that works for you.
+            {bookingHref
+              ? "Book online any time, or call or text us and we'll find a time that works for you."
+              : "The easiest way to book is to call or text us. We'll find a time that works for you."}
           </p>
-          <BookingButtons className="mt-9" align="center" />
+          <BookingButtons className="mt-9" align="center" showText />
         </Container>
         <div data-booking-sentinel aria-hidden="true" />
       </section>

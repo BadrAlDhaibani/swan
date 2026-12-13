@@ -1,6 +1,6 @@
 /**
  * Obvious placeholder for business info that has not been provided yet.
- * Fill in the value in src/config/site.ts and this disappears.
+ * Fill in the value in content/site.json and this disappears.
  */
 export function Todo({ label, dark = false }: { label: string; dark?: boolean }) {
   return (
