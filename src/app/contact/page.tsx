@@ -35,8 +35,8 @@ export default function ContactPage() {
           />
           <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-espresso-soft">
             {bookingHref
-              ? "Book online any time, or call or text us and we'll find a time that works for you."
-              : "The easiest way to book is to call or text us. We'll find a time that works for you."}
+              ? "Book online any time, or call or text us."
+              : "Call or text us to book."}
           </p>
           <BookingButtons className="mt-9" align="center" showText />
         </Container>

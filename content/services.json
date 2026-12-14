@@ -2,7 +2,7 @@
   {
     "id": "haircuts-styling",
     "title": "Haircuts & Styling",
-    "summary": "Cuts, blow-dries and styling for every day and every occasion.",
+    "summary": "Cuts for women, men and kids, blow-dries, and occasion and bridal styling.",
     "items": [
       {
         "name": "Women's Haircut & Style",
@@ -219,7 +219,7 @@
   {
     "id": "treatments",
     "title": "Treatments",
-    "summary": "Redken conditioning, bonding and scalp treatments for healthy hair.",
+    "summary": "Redken conditioning and bonding, deep conditioning and scalp treatments.",
     "items": [
       {
         "name": "Redken Conditioning Treatment",
@@ -250,7 +250,7 @@
   {
     "id": "additional-services",
     "title": "Additional Services",
-    "summary": "Consultations, braiding, updos and the extras that finish a look.",
+    "summary": "Free consultations, braiding, updos, hair ironing and extra product for long or thick hair.",
     "items": [
       {
         "name": "Hair Consultation",

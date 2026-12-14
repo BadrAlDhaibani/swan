@@ -40,7 +40,8 @@ All business details live in `content/site.json` (Pages CMS: "Business details &
 
 ## Owner review
 
-- [ ] Draft copy (search for `DRAFT COPY`): hero intro line, Welcome paragraph, Free Consultation blurb
+- [ ] FAQ answers to get from the owner: walk-ins, cancellation policy, running late, payment methods, colour patch test, parking (Pages CMS → FAQ). Each shows a "To be added" marker on the home page until filled in; empty an answer to hide that question.
+- [ ] Draft copy (search for `DRAFT COPY`): hero intro line, Welcome paragraph, Inside the Salon line, Free Consultation blurb. All rewritten to be short and factual.
 - [ ] Category card summaries (`summary` in `content/services.json`)
 - [ ] Optional service and category descriptions/photos (Pages CMS: "Services & prices")
 - [ ] Booking page intro (`src/app/book/page.tsx`, marked `DRAFT COPY`)

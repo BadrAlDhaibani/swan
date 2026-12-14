@@ -103,6 +103,16 @@ content:
       - { name: specialties, label: Specialties, type: string, list: true }
       - { name: bookingUrl, label: Square booking link for this stylist, type: string, description: "Optional. Leave empty to use the main booking link." }
 
+  - name: faq
+    label: FAQ
+    type: file
+    path: content/faq.json
+    list: true
+    description: 'Questions on the home page. An answer starting with "TODO" shows a "To be added" marker; leave an answer empty to hide that question.'
+    fields:
+      - { name: question, label: Question, type: string, required: true }
+      - { name: answer, label: Answer, type: text }
+
   - name: photos
     label: Salon photos
     type: file

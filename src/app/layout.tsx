@@ -26,7 +26,7 @@ const jost = Jost({
 });
 
 const description =
-  `Swan Salon & Skin is a calm, welcoming hair salon for haircuts, styling, Redken colour, highlights, balayage and treatments. ${howToBook}`;
+  `Swan Salon & Skin is a hair salon in Halifax, NS for haircuts, styling, Redken colour, highlights, balayage and treatments. ${howToBook}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),

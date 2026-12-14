@@ -12,6 +12,7 @@ import { BookingButtons } from "@/components/BookingButtons";
 import { SalonPhoto } from "@/components/SalonPhoto";
 import { SectionHeading } from "@/components/SectionHeading";
 import { TeamSection } from "@/components/TeamSection";
+import { FaqSection } from "@/components/FaqSection";
 import { AddressBlock } from "@/components/AddressBlock";
 import { HoursList } from "@/components/HoursList";
 import { PhoneLine } from "@/components/PhoneLine";
@@ -21,7 +22,7 @@ import { ArrowIcon, ClockIcon, PhoneIcon, PinIcon } from "@/components/Icons";
 export const metadata = pageMetadata({
   title: `${site.name} | Hair Salon, Colour & Styling`,
   description:
-    `A calm, welcoming hair salon for haircuts, styling, Redken colour, highlights, balayage and treatments. Free hair consultations. ${howToBook}`,
+    `Hair salon in Halifax, NS for haircuts, Redken colour, highlights, balayage and treatments. Free hair consultations. ${howToBook}`,
   path: "/",
   absoluteTitle: true,
 });
@@ -46,7 +47,7 @@ export default function HomePage() {
 
             {/* DRAFT COPY: for the owner to review. */}
             <p className="mx-auto mt-8 max-w-md font-display text-2xl leading-snug text-espresso-soft italic sm:text-[1.75rem] md:mx-0">
-              A calm, welcoming salon for cuts, colour and care, made around you.
+              Haircuts, Redken colour, highlights, balayage and treatments in Halifax.
             </p>
 
             {/* On tablets the column is narrow, so the buttons fill it rather than wrapping unevenly. */}
@@ -79,15 +80,14 @@ export default function HomePage() {
               eyebrow="Welcome"
               title={
                 <>
-                  A quiet moment, made for <em>you</em>
+                  A hair salon in <em>Halifax</em>
                 </>
               }
             />
-            {/* DRAFT COPY: for the owner to review. Keep it modest and true. */}
+            {/* DRAFT COPY: for the owner to review. Keep it short and factual. */}
             <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-espresso-soft sm:text-xl">
-              Every visit starts with a conversation about you: your hair, your routine and the look you
-              have in mind. From a fresh cut to rich, lasting colour with Redken, we take our time to get it
-              right in a warm, relaxed space. You leave looking good, feeling beautiful, and still entirely you.
+              Cuts, styling, colour and treatments for women, men and kids. All colour is done with Redken.
+              Prices are listed on our menu, and consultations are free if you&apos;re not sure what to book.
             </p>
           </div>
         </Container>
@@ -163,14 +163,13 @@ export default function HomePage() {
               eyebrow="The Space"
               title={
                 <>
-                  Soft light, <em>warm</em> leather
+                  Inside the <em>salon</em>
                 </>
               }
             />
             {/* DRAFT COPY: for the owner to review. */}
             <p className="mx-auto mt-8 max-w-md text-center text-lg leading-relaxed text-espresso-soft md:mx-0 md:text-left">
-              Arched mirrors, cognac leather chairs and plenty of natural light. A bright, unhurried space to
-              sit back and enjoy your time with us.
+              Arched mirrors, leather chairs and plenty of natural light.
             </p>
           </div>
 
@@ -216,7 +215,7 @@ export default function HomePage() {
             <SectionHeading
               id="consult-heading"
               tone="dark"
-              eyebrow="Complimentary"
+              eyebrow="New here?"
               title={
                 <>
                   Free hair <em>consultation</em>
@@ -225,13 +224,16 @@ export default function HomePage() {
             />
             {/* DRAFT COPY: for the owner to review. */}
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream/80">
-              Not sure where to start? Sit down with us to talk through your hair, your goals and the services
-              that suit you. No cost and no pressure.
+              Not sure what to book? A consultation is free. We&apos;ll look at your hair, hear what you want and
+              recommend a service.
             </p>
             <BookingButtons tone="dark" className="mt-9" align="center" />
           </div>
         </Container>
       </section>
+
+      {/* ---------- FAQ ---------- */}
+      <FaqSection />
 
       {/* ---------- Visit ---------- */}
       <section className="bg-sand/60 py-20 sm:py-28" aria-labelledby="visit-heading">
@@ -242,7 +244,7 @@ export default function HomePage() {
               eyebrow="Visit"
               title={
                 <>
-                  Come <em>see</em> us
+                  Hours &amp; <em>location</em>
                 </>
               }
             />

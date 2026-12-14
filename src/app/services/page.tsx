@@ -32,10 +32,9 @@ export default function ServicesPage() {
             }
           />
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-espresso-soft">
-            Prices are starting points and may vary with hair length, thickness, and the results you&apos;re
-            after. Not sure what you need? Book a free consultation.
+            Prices are starting points. Long or thick hair may cost more. All colour is Redken. Not sure what to
+            book? Consultations are free.
           </p>
-          <p className="mt-4 text-espresso-soft">All colour services are done with Redken.</p>
           <BookingButtons className="mt-9" align="center" />
 
           <nav aria-label="Service categories" className="mt-10">
@@ -118,7 +117,7 @@ export default function ServicesPage() {
           <SectionHeading
             id="book-heading"
             tone="dark"
-            eyebrow="Ready when you are"
+            eyebrow="Book"
             title={
               <>
                 Book your <em>appointment</em>
@@ -127,8 +126,8 @@ export default function ServicesPage() {
           />
           <p className="mx-auto mt-6 max-w-lg text-lg text-cream/80">
             {bookingHref
-              ? "Book online in a few taps, or call or text us. Free hair consultations too."
-              : "Call or text us to book, or to set up a free hair consultation."}
+              ? "Book online any time, or call or text us."
+              : "Call or text us to book."}
           </p>
           <BookingButtons tone="dark" className="mt-9" align="center" />
         </Container>

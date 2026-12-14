@@ -32,8 +32,7 @@ export default function BookPage() {
           />
           {/* DRAFT COPY: for the owner to review. */}
           <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-espresso-soft">
-            Choose your service, stylist and a time that suits you. Not sure what to book? Start with a free hair
-            consultation.
+            Choose a service, stylist and time. Not sure what to book? Start with a free consultation.
           </p>
         </Container>
       </section>
