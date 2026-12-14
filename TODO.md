@@ -11,38 +11,21 @@ All business details live in `content/site.json` (Pages CMS: "Business details &
 
 ## Square Appointments
 
-- [ ] `booking.url`: Square booking site link (Square Dashboard → Appointments → Online booking → Channels). **Until this or the embed code is set, booking buttons show Call / Text instead.**
-- [ ] `booking.embedCode` (optional): Square's embed snippet, to book on the site's own `/book/` page
-- [ ] Once the real embed code is in: test `/book/` on a phone and a laptop (only tested with a stand-in script so far)
+- [x] Online booking enabled in Square; `booking.url` set (booking buttons now go straight to Square's booking site)
+- [ ] **Add the real services in Square** (Services & items → Service library) and delete Square's "Haircut (example service)". Right now that placeholder is the only thing clients can book.
+- [ ] Optional: turn on "Search engine visibility" in Square (Appointments → Online booking → Channels) so Google lists the Square booking page too
+- [ ] `booking.embedCode` (optional): Square's embed snippet, to book on the site's own `/book/` page. Square's "Add your booking flow to an existing site" page was still asking to enable online booking when last checked, so it may need another look.
+- [ ] Once a real embed code is in: test `/book/` on a phone and a laptop (only tested with a stand-in script so far)
 - [ ] Optional: per-service or per-stylist Square links (category / stylist "Square booking link" in Pages CMS)
 
 ## Stylists
 
 - [ ] Add stylists (name, role, photo, bio, specialties). The "Meet your stylists" section on the home page appears once there's at least one.
 
-## Contact
+## Contact, location and hours
 
-- [ ] `phone`: display format, e.g. `(902) 555-0123`
-- [ ] `phoneHref`: E.164 format, e.g. `+19025550123`. **The Call and Text buttons don't work until this is set.**
-- [ ] `email` (or set to `""` to hide email everywhere)
-
-## Location
-
-- [ ] `address.street`
-- [ ] `address.city`
-- [ ] `address.province`
-- [ ] `address.postalCode`
+- [x] Phone, email, address (incl. postal code) and hours, all taken from the Square location settings
 - [ ] `mapEmbedUrl`: Google Maps embed URL (map stays hidden until set)
-
-## Hours
-
-- [ ] Monday
-- [ ] Tuesday
-- [ ] Wednesday
-- [ ] Thursday
-- [ ] Friday
-- [ ] Saturday
-- [ ] Sunday
 
 ## Social (optional: each icon stays hidden until set)
 
