@@ -12,8 +12,9 @@ type Props = {
   className?: string;
 };
 
+// Tighter below 360px so "Book an Appointment" fits the narrowest phones on one line.
 const btn =
-  "inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 py-3 md:px-5 lg:px-7 text-sm font-medium uppercase tracking-[0.18em] transition-colors duration-300";
+  "inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 py-3 max-[359px]:px-4 md:px-5 lg:px-7 text-sm font-medium uppercase tracking-[0.18em] max-[359px]:tracking-[0.12em] transition-colors duration-300";
 
 /**
  * Primary "Book an Appointment" (Square) + secondary "Call". Until online

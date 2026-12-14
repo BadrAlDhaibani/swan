@@ -9,7 +9,7 @@
     "street": "5 Birch Cove Lane",
     "city": "Halifax",
     "province": "NS",
-    "postalCode": "TODO_POSTAL"
+    "postalCode": "B3M 0B8"
   },
   "mapEmbedUrl": "",
   "hours": [
@@ -27,7 +27,7 @@
     "tiktok": ""
   },
   "booking": {
-    "url": "TODO_SQUARE_BOOKING_URL",
+    "url": "https://book.squareup.com/appointments/uq3186et4prhp2/location/LXB8RJKEQKKZ6",
     "embedCode": ""
   }
 }

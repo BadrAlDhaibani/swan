@@ -53,7 +53,7 @@ export function MobileBookingBar() {
         <div className="flex gap-3">
           <BookingLink
             href={bookingHref}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-espresso text-sm font-medium tracking-[0.18em] text-cream uppercase"
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-espresso text-sm font-medium tracking-[0.18em] whitespace-nowrap text-cream uppercase max-[359px]:text-xs max-[359px]:tracking-[0.14em]"
           >
             <CalendarIcon className="h-4 w-4 text-gold-light" />
             Book an Appointment
