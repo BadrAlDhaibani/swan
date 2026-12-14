@@ -49,7 +49,8 @@ export default function HomePage() {
               A calm, welcoming salon for cuts, colour and care, made around you.
             </p>
 
-            <BookingButtons className="mt-10 justify-center md:justify-start" align="center" />
+            {/* On tablets the column is narrow, so the buttons fill it rather than wrapping unevenly. */}
+            <BookingButtons className="mt-10 justify-center md:justify-start md:max-lg:[&>*]:grow" align="center" />
           </div>
 
           <div className="relative mx-auto w-full max-w-md md:max-w-none">

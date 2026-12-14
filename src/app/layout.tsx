@@ -54,7 +54,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const jsonLd = JSON.stringify(hairSalonJsonLd()).replace(/</g, "\\u003c");
 
   return (
-    <html lang="en-CA" className={`${cormorant.variable} ${jost.variable}`} suppressHydrationWarning>
+    <html
+      lang="en-CA"
+      className={`${cormorant.variable} ${jost.variable}`}
+      // Lets Next jump instantly on route changes while #anchor links stay smooth.
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         {/* Marks JS as available so scroll-reveal styles only apply when they can be undone. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

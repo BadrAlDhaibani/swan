@@ -74,19 +74,19 @@ export function Footer() {
           <nav aria-label="Footer">
             <ul className="flex gap-6">
               <li>
-                <Link href="/services/" className="hover:text-cream">
+                <Link href="/services/" className="inline-block py-3 hover:text-cream sm:py-1">
                   Services &amp; Prices
                 </Link>
               </li>
               {bookingHref && (
                 <li>
-                  <BookingLink href={bookingHref} className="hover:text-cream">
+                  <BookingLink href={bookingHref} className="inline-block py-3 hover:text-cream sm:py-1">
                     Book
                   </BookingLink>
                 </li>
               )}
               <li>
-                <Link href="/contact/" className="hover:text-cream">
+                <Link href="/contact/" className="inline-block py-3 hover:text-cream sm:py-1">
                   Contact
                 </Link>
               </li>

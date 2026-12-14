@@ -66,7 +66,7 @@ export default function ServicesPage() {
                 key={cat.id}
                 id={cat.id}
                 aria-labelledby={`${cat.id}-heading`}
-                className="scroll-mt-28 rounded-sm border border-taupe/40 bg-cream px-5 py-10 sm:px-12 even:bg-sand/50"
+                className="scroll-mt-8 rounded-sm border border-taupe/40 bg-cream px-5 py-10 sm:px-12 even:bg-sand/50"
               >
                 {photo && (
                   <SalonPhoto

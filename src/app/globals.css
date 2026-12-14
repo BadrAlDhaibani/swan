@@ -31,6 +31,8 @@
     background-color: var(--color-cream);
     color: var(--color-espresso);
     scroll-behavior: smooth;
+    /* Keeps scroll targets (route changes, #anchors) clear of the sticky header (h-20 + border). */
+    scroll-padding-top: calc(5rem + 1px);
     -webkit-text-size-adjust: 100%;
   }
 
