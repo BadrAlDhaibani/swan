@@ -1,111 +1,83 @@
 import { useId } from "react";
-import { MARK_VIEWBOX, allMarkPaths } from "./logo-paths";
+import {
+  GOLD_STOPS,
+  LOCKUP_HEIGHT,
+  LOCKUP_VIEWBOX,
+  LOCKUP_WIDTH,
+  MARK_HEIGHT,
+  MARK_VIEWBOX,
+  MARK_WIDTH,
+  SALON_COLOR,
+  salonPaths,
+  swanPaths,
+  wanPaths,
+} from "./logo-paths";
 
 type Tone = "gradient" | "mono";
 
-type MarkProps = {
+type SvgProps = {
   tone?: Tone;
   className?: string;
-  /** Accessible name. Omit when the mark is decorative or labelled elsewhere. */
+  /** Accessible name. Omit when the logo is decorative or labelled elsewhere (e.g. by its link). */
   title?: string;
 };
 
+/** Champagne-gold gradient from the top-left to the bottom-right of a width x height box. */
+function GoldGradient({ id, width, height }: { id: string; width: number; height: number }) {
+  return (
+    <defs>
+      <linearGradient id={id} x1="0" y1="0" x2={Math.round(width * 0.3)} y2={height} gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor={GOLD_STOPS[0]} />
+        <stop offset="0.5" stopColor={GOLD_STOPS[1]} />
+        <stop offset="1" stopColor={GOLD_STOPS[2]} />
+      </linearGradient>
+    </defs>
+  );
+}
+
+function a11y(title?: string) {
+  return title
+    ? ({ role: "img", "aria-label": title } as const)
+    : ({ "aria-hidden": true } as const);
+}
+
 /**
- * The swan "S" mark. `gradient` uses champagne gold (gold-light to gold);
- * `mono` uses currentColor so it can sit on any background (e.g. the footer).
+ * The swan "S" mark on its own. `gradient` uses the logo's champagne gold;
+ * `mono` uses currentColor so it can sit on any background.
  */
-export function LogoMark({ tone = "gradient", className, title }: MarkProps) {
-  const id = useId().replace(/:/g, "");
-  const gradientId = `swan-gold-${id}`;
+export function LogoMark({ tone = "gradient", className, title }: SvgProps) {
+  const gradientId = `swan-gold-${useId().replace(/:/g, "")}`;
   const fill = tone === "gradient" ? `url(#${gradientId})` : "currentColor";
 
   return (
-    <svg
-      viewBox={MARK_VIEWBOX}
-      className={className}
-      role={title ? "img" : undefined}
-      aria-hidden={title ? undefined : true}
-      aria-label={title}
-      focusable="false"
-    >
-      {tone === "gradient" && (
-        <defs>
-          <linearGradient id={gradientId} x1="10" y1="0" x2="96" y2="160" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#D4BC8E" />
-            <stop offset="0.55" stopColor="#C4A673" />
-            <stop offset="1" stopColor="#B08D57" />
-          </linearGradient>
-        </defs>
-      )}
-      {allMarkPaths.map((d, i) => (
-        <path key={i} d={d} fill={fill} fillRule="evenodd" />
+    <svg viewBox={MARK_VIEWBOX} className={className} focusable="false" {...a11y(title)}>
+      {tone === "gradient" && <GoldGradient id={gradientId} width={MARK_WIDTH} height={MARK_HEIGHT} />}
+      {swanPaths.map((d, i) => (
+        <path key={i} d={d} fill={fill} />
       ))}
     </svg>
   );
 }
 
-type LogoProps = {
-  /** `full` = swan S + "WAN" + "SALON & SKIN"; `mark` = swan S only. */
-  variant?: "full" | "mark";
-  /**
-   * `stacked`: "SALON & SKIN" under "WAN" (compact; header, footer, phones).
-   * `inline`: "SALON & SKIN" to the right, as on the logo mockup (wide spaces).
-   */
-  layout?: "stacked" | "inline";
-  tone?: Tone;
-  /** Font size of "WAN" in rem; everything else scales from it. Omit to size via className. */
-  size?: number;
-  className?: string;
-};
-
 /**
- * Full logo lockup. The swan mark stands in for the S so it reads "SWAN". As on
- * the mockup, the mark is roughly twice the height of the capitals, rising above
- * them and dipping below the baseline. Text is real text (Cormorant Garamond +
- * Jost) so it stays crisp at any size.
+ * Full logo lockup, traced from the client's logo: the swan stands in for the S
+ * of "SWAN", with "SALON" centred underneath. Size it by height (e.g. `h-14 w-auto`).
+ * `gradient`: gold swan and WAN with a bronze SALON; `mono`: all currentColor.
  */
-export function Logo({ variant = "full", layout = "stacked", tone = "gradient", size, className = "" }: LogoProps) {
-  if (variant === "mark") {
-    return <LogoMark tone={tone} className={className} title="Swan Salon & Skin" />;
-  }
-
-  const wanColor = tone === "gradient" ? "text-espresso" : "";
-  const subColor = tone === "gradient" ? "text-espresso-soft" : "";
-  const style = size ? { fontSize: `${size}rem` } : undefined;
-  const wan = (
-    <span className={`font-display font-normal leading-[0.7] tracking-[0.05em] ${wanColor}`}>WAN</span>
-  );
-
-  if (layout === "inline") {
-    return (
-      <span className={`inline-flex items-end leading-none ${className}`} style={style}>
-        <span className="sr-only">Swan Salon &amp; Skin</span>
-        <LogoMark tone={tone} className="-mb-[0.26em] -mr-[0.02em] h-[1.42em] w-auto shrink-0" />
-        <span aria-hidden="true">{wan}</span>
-        <span
-          aria-hidden="true"
-          className={`mb-[0.14em] ml-[0.55em] font-sans font-normal whitespace-nowrap uppercase ${subColor}`}
-          style={{ fontSize: "0.16em", letterSpacing: "0.32em" }}
-        >
-          Salon &amp; Skin
-        </span>
-      </span>
-    );
-  }
+export function Logo({ tone = "gradient", className, title }: SvgProps) {
+  const gradientId = `swan-gold-${useId().replace(/:/g, "")}`;
+  const gold = tone === "gradient" ? `url(#${gradientId})` : "currentColor";
+  const salon = tone === "gradient" ? SALON_COLOR : "currentColor";
 
   return (
-    <span className={`inline-flex items-end leading-none ${className}`} style={style}>
-      <span className="sr-only">Swan Salon &amp; Skin</span>
-      <LogoMark tone={tone} className="mr-[0.04em] h-[1.36em] w-auto shrink-0" />
-      <span aria-hidden="true" className="flex flex-col items-start">
-        {wan}
-        <span
-          className={`mt-[0.3em] font-sans font-normal whitespace-nowrap uppercase ${subColor}`}
-          style={{ fontSize: "0.2em", letterSpacing: "0.38em" }}
-        >
-          Salon &amp; Skin
-        </span>
-      </span>
-    </span>
+    <svg viewBox={LOCKUP_VIEWBOX} className={className} focusable="false" {...a11y(title)}>
+      {tone === "gradient" && <GoldGradient id={gradientId} width={LOCKUP_WIDTH} height={LOCKUP_HEIGHT} />}
+      {[...swanPaths, ...wanPaths].map((d, i) => (
+        <path key={i} d={d} fill={gold} />
+      ))}
+      {salonPaths.map((d, i) => (
+        <path key={`s${i}`} d={d} fill={salon} />
+      ))}
+    </svg>
   );
 }

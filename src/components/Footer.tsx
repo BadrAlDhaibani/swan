@@ -18,7 +18,7 @@ export function Footer() {
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" aria-label="Swan Salon & Skin, home" className="inline-block rounded-sm text-gold-light">
-              <Logo tone="mono" size={2.25} />
+              <Logo tone="mono" className="h-20 w-auto" />
             </Link>
             <p className="mt-6 font-display text-xl text-cream/90 italic">
               {site.tagline.split("•").map((part, i) => (

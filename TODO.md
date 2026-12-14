@@ -44,5 +44,6 @@ All business details live in `content/site.json` (Pages CMS: "Business details &
 - [ ] Category card summaries (`summary` in `content/services.json`)
 - [ ] Optional service and category descriptions/photos (Pages CMS: "Services & prices")
 - [ ] Booking page intro (`src/app/book/page.tsx`, marked `DRAFT COPY`)
-- [ ] Logo recreation (`src/components/Logo.tsx`), refined against the mockup. A professionally drawn vector from the original designer would be better if one exists.
+- [x] Logo traced into SVG from the client's logo (`reference/logo.png` → `src/components/logo-paths.ts`, `public/logo.svg`). Reads "SWAN / SALON" as on the client's file. A professionally drawn vector from the original designer would still be better if one exists.
+- [ ] Confirm with the owner that the logo drops "& Skin" while the business name (page titles, metadata) stays "Swan Salon & Skin"
 - [ ] Check the social share image (`/og-image.png`) after the logo is final

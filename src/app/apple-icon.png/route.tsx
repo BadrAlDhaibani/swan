@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { markSvg } from "@/components/logo-paths";
+import { MARK_HEIGHT, MARK_WIDTH, markSvg } from "@/components/logo-paths";
 
 // Generated once at build time and served as /apple-icon.png.
 export const dynamic = "force-static";
@@ -19,7 +19,7 @@ export function GET() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-        <img src={src} width={87} height={134} />
+        <img src={src} width={Math.round((134 * MARK_WIDTH) / MARK_HEIGHT)} height={134} />
       </div>
     ),
     { width: 180, height: 180 },

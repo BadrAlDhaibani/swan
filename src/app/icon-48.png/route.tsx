@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { markSvg } from "@/components/logo-paths";
+import { MARK_HEIGHT, MARK_WIDTH, markSvg } from "@/components/logo-paths";
 
 // Generated once at build time and served as /icon-48.png.
 export const dynamic = "force-static";
@@ -20,7 +20,7 @@ export function GET() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-        <img src={src} width={29} height={44} />
+        <img src={src} width={Math.round((44 * MARK_WIDTH) / MARK_HEIGHT)} height={44} />
       </div>
     ),
     { width: 48, height: 48 },

@@ -68,7 +68,7 @@ export function Header() {
       >
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link href="/" className="shrink-0 rounded-sm py-2" aria-label="Swan Salon & Skin, home">
-            <Logo size={2} />
+            <Logo className="h-14 w-auto" />
           </Link>
 
           <nav aria-label="Main" className="hidden md:block">
