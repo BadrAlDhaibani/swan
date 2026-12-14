@@ -4,9 +4,10 @@ All business details live in `content/site.json` (Pages CMS: "Business details &
 
 ## Launch setup
 
-- [ ] Push the repo to GitHub and import it into Vercel (Pro plan for a business site, see README)
+- [x] Push the repo to GitHub and import it into Vercel (project `swan`, https://swan-neon.vercel.app, deploys on every push to `main`)
+- [x] Connect the repo in Pages CMS
+- [ ] Invite the owner to Pages CMS by email
 - [ ] Point `swansalon.ca` at Vercel (Settings → Domains, then DNS at the registrar)
-- [ ] Connect the repo in Pages CMS and invite the owner by email
 
 ## Square Appointments
 
